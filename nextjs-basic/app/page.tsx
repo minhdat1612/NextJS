@@ -24,7 +24,7 @@ export default function Home() {
     return <div>loading. . .</div>;
   }
   return (
-    <div className="main">
+    <div className="main max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <AppTable blogs={data} />
     </div>
   );
