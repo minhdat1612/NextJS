@@ -26,7 +26,19 @@ const DeleteModal = (props: Iprops) => {
   const handleDeleteUser = () => {
     fetch(`http://localhost:8000/blogs/${form.id}`, {
       method: "DELETE",
-    });
+      headers: {
+        Accept: "application/json, text/plain, */*",
+        "Content-Type": "application/json",
+      },
+    })
+      .then((res) => res.json())
+      .then((res) => {
+        if (res) {
+          toast.success("Delete succeed!");
+          handleCloseModal();
+          mutate("http://localhost:8000/blogs");
+        }
+      });
   };
   const handleCloseModal = () => {
     setShowDeleteModal(false);

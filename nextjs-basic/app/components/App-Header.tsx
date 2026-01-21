@@ -19,22 +19,10 @@ const PageHeader = () => {
                 Home
               </Link>
               <Link
-                href="/facebook"
+                href="/blogs"
                 className="hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium"
               >
-                facebook
-              </Link>
-              <Link
-                href="/youtube"
-                className="hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium"
-              >
-                Youtube
-              </Link>
-              <Link
-                href="/tiktok"
-                className="hover:bg-blue-700 block px-3 py-2 rounded-md text-base font-medium"
-              >
-                tiktok
+                Blogs
               </Link>
             </div>
           </div>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import AddModal from "./Add-Modal";
 import EditModal from "./Edit-Modal";
 import DeleteModal from "./Delete-Modal";
+import Link from "next/link";
 
 interface IProps {
   blogs: IBlog[];
@@ -24,14 +25,14 @@ const AppTable = (props: IProps) => {
     setBlogItem({ ...blog });
   };
   return (
-    <>
+    <div className="main max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex justify-between my-4 ">
         <div className="self-center">Table Blogs</div>
         <button
           onClick={() => setShowAddModal(true)}
-          className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded"
+          className="cursor-pointer bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded"
         >
-          Open Modal
+          Add new
         </button>
       </div>
 
@@ -71,15 +72,20 @@ const AppTable = (props: IProps) => {
                 <td className="border border-gray-300 dark:border-gray-700">{blog.author}</td>
                 <td className="border border-gray-300 dark:border-gray-700">{blog.content}</td>
                 <td className=" border-gray-300 dark:border-gray-700  text-center flex">
-                  <button className="inline-block px-4 py-2 rounded-sm border mr-2">View</button>
+                  <Link
+                    className="bg-white-500 hover:bg-gray-700 hover:text-white text-black font-bold border py-2 px-4 rounded-full ml-4"
+                    href={`/blogs/${blog.id}`}
+                  >
+                    View
+                  </Link>
                   <button
-                    className="inline-block px-4 py-2 rounded-sm border mr-2"
+                    className="cursor-pointer bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full ml-4"
                     onClick={() => handlEditBlog(blog)}
                   >
                     Edit
                   </button>
                   <button
-                    className="inline-block px-4 py-2 rounded-sm border"
+                    className="cursor-pointer bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full ml-4"
                     onClick={() => handleDeleteBlog(blog)}
                   >
                     Delete
@@ -90,7 +96,7 @@ const AppTable = (props: IProps) => {
           })}
         </tbody>
       </table>
-    </>
+    </div>
   );
 };
 
