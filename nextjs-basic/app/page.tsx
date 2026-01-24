@@ -1,4 +1,4 @@
-"use client";
+// "use client";
 
 export default function Home() {
   // console.log("check data: ", data);
@@ -12,5 +12,5 @@ export default function Home() {
   //   fetchData();
   // }, []);
 
-  return <div className="main max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"></div>;
+  return <h1 className="main max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">Wellcome to blogs app</h1>;
 }
